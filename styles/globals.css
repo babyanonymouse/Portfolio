@@ -25,6 +25,10 @@ body {
   scroll-behavior: smooth;
 }
 
+html {
+  scrollbar-color: var(--color-muted) var(--color-bg);
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-ink);
