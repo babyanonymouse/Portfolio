@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { projects } from "@/data/portfolio";
+import Reveal from "@/components/Reveal";
 
 export default function Projects() {
   return (
@@ -15,10 +16,12 @@ export default function Projects() {
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <article
+          {projects.map((project, index) => (
+            <Reveal
+              as="article"
               key={project.name}
-              className="min-w-0 border-t border-line pt-5"
+              className="group min-w-0 border-t border-line pt-5 transition-colors duration-300 ease-editorial hover:border-accent/40"
+              delay={0.06 * (index % 2)}
             >
               {project.image && (
                 <div className="relative mb-5 aspect-16/10 overflow-hidden rounded-xl bg-surface">
@@ -27,7 +30,7 @@ export default function Projects() {
                     alt={project.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
                   />
                 </div>
               )}
@@ -42,7 +45,7 @@ export default function Projects() {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-medium text-accent underline underline-offset-4"
+                  className="motion-link text-sm font-medium text-accent"
                 >
                   Visit project
                 </a>
@@ -50,7 +53,7 @@ export default function Projects() {
               {project.privateRepository && (
                 <p className="text-sm text-muted">Repository is private</p>
               )}
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

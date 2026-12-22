@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 
 const emailConfig = {
@@ -13,6 +14,7 @@ const isEmailConfigured = Object.values(emailConfig).every(Boolean);
 export default function Contact() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
+  const shouldReduceMotion = useReducedMotion();
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -107,13 +109,15 @@ export default function Contact() {
               className="resize-y rounded-lg border border-line bg-bg px-4 py-3 text-base"
             />
           </label>
-          <button
+          <motion.button
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="min-h-12 w-fit rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
             type="submit"
             disabled={sending || !isEmailConfigured}
           >
             {sending ? "Sending…" : "Send message"}
-          </button>
+          </motion.button>
           {!isEmailConfigured && (
             <p className="text-sm text-muted">
               Email delivery is unavailable until EmailJS is configured.

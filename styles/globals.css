@@ -4,6 +4,8 @@
 @import 'tailwindcss';
 
 @theme {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
   --color-ink: var(--color-ink);
@@ -86,6 +88,20 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.motion-link {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  text-decoration: none;
+  transition: background-size 0.28s var(--ease-editorial);
+}
+
+.motion-link:hover,
+.motion-link:focus-visible {
+  background-size: 100% 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
