@@ -22,22 +22,35 @@ export const profile = {
 export const projects = [
   {
     name: "Kuza Beyond",
-    summary: "Explore the live project.",
+    summary:
+      "A digital microfinance platform providing fast, unsecured working capital loans and M-PESA disbursements to small business owners across Nairobi and Kiambu.",
     href: "https://kuza-beyond.com",
     image: "/images/kuza-beyond.png",
     imageAlt: "Kuza Beyond project website",
   },
-  {
-    name: "ParkPave",
-    summary: "A peer-to-peer parking system website.",
-    privateRepository: true,
-  },
+
   {
     name: "Green Habits",
     image: "/images/green-habits.png",
     imageAlt: "Green Habits project website",
     href: "https://greenhabitske.org/",
-    summary: "Published project",
+    summary:
+      "A community-driven sustainability platform mobilizing grassroots environmental action, urban tree stewardship, and local cleanups in Nairobi, Kenya.",
+  },
+  {
+    name: "Cozy Qejani",
+    image: "/images/cozy-qejani.png",
+    imageAlt: "Cozy Qejani project website",
+    href: "https://cozyqejani.vercel.app/",
+    summary:
+      "An online luxury sleepwear and loungewear storefront featuring garments crafted from 100% pure natural fibers like French flax linen and combed organic cotton.",
+  },
+  {
+    name: "ParkPave",
+    summary:
+      "A peer-to-peer parking system website connecting drivers with available private parking spaces.",
+    privateRepository: true,
+    image: "/images/parkpave.jpg",
   },
 ];
 
