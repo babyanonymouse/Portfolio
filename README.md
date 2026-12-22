@@ -30,6 +30,13 @@ Copy `.env.example` to `.env.local` and fill in the EmailJS public key, service
 ID, and template ID. `.env.local` is ignored by Git. Configure the same variables
 in the production hosting environment before enabling contact form delivery.
 
+## SEO
+
+The site URL is configured with `NEXT_PUBLIC_SITE_URL` (currently
+`https://samuellwanga.vercel.app`). Keep this value aligned with the canonical
+URL and the sitemap and robots files if the production domain changes. After
+deployment, verify the site in Google Search Console and submit `/sitemap.xml`.
+
 ## Portfolio images
 
 Place project screenshots in `public/images/` and set their paths in
