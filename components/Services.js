@@ -1,4 +1,5 @@
 import { services } from "@/data/portfolio";
+import Reveal from "@/components/Reveal";
 
 export default function Services() {
   return (
@@ -9,15 +10,20 @@ export default function Services() {
         </h2>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        {services.map((service) => (
-          <article key={service.title} className="border-t border-line pt-5">
+        {services.map((service, index) => (
+          <Reveal
+            as="article"
+            key={service.title}
+            className="border-t border-line pt-5 transition-colors duration-300 ease-editorial hover:border-accent/40"
+            delay={0.08 * index}
+          >
             <h3 className="mb-3 font-display text-2xl font-medium">
               {service.title}
             </h3>
             <p className="max-w-lg leading-7 text-muted">
               {service.description}
             </p>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>
