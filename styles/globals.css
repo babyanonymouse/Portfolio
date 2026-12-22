@@ -30,6 +30,24 @@ body {
   color: var(--color-ink);
 }
 
+/* chromium / brave / safari scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border: var(--color-bg) solid 2px;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-accent-ink);
