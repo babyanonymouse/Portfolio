@@ -5,6 +5,11 @@ export const revealTransition = {
   ease: editorialEase,
 };
 
+export const tapTransition = {
+  duration: 0.16,
+  ease: editorialEase,
+};
+
 export const heroContainerVariants = {
   hidden: {},
   visible: {

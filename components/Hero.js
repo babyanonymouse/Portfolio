@@ -1,7 +1,11 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
-import { heroContainerVariants, heroItemVariants } from "@/components/motion";
+import {
+  heroContainerVariants,
+  heroItemVariants,
+  tapTransition,
+} from "@/components/motion";
 import Reveal from "@/components/Reveal";
 
 export default function Hero() {
@@ -32,7 +36,7 @@ export default function Hero() {
         <motion.div variants={heroItemVariants} className="flex flex-wrap gap-3">
           <motion.a
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={tapTransition}
             className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink"
             href="#work"
           >
@@ -40,7 +44,7 @@ export default function Hero() {
           </motion.a>
           <motion.a
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={tapTransition}
             className="inline-flex min-h-12 items-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
             href={profile.resume}
           >

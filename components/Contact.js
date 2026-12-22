@@ -2,6 +2,7 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
+import { tapTransition } from "@/components/motion";
 
 const emailConfig = {
   publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
@@ -111,7 +112,7 @@ export default function Contact() {
           </label>
           <motion.button
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={tapTransition}
             className="min-h-12 w-fit rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
             type="submit"
             disabled={sending || !isEmailConfigured}
