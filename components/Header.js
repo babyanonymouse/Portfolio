@@ -49,7 +49,7 @@ export default function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted transition-colors hover:text-accent"
+              className="motion-link text-sm text-muted transition-colors duration-300 ease-editorial hover:text-accent"
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
@@ -57,7 +57,7 @@ export default function Header() {
           ))}
           <a
             href="/resume.pdf"
-            className="text-sm font-medium text-accent underline underline-offset-4"
+            className="motion-link text-sm font-medium text-accent"
           >
             Resume
           </a>
