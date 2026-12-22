@@ -34,6 +34,8 @@ export const projects = [
   },
   {
     name: "Green Habits",
+    image: "/images/green-habits.png",
+    imageAlt: "Green Habits project website",
     href: "https://greenhabitske.org/",
     summary: "Published project",
   },
