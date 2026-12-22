@@ -72,7 +72,6 @@ Use pnpm, mirror the compatible Next.js 16 / React 19 core versions from `origin
   "name": "samlwanga",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@<version-in-use>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -96,7 +95,7 @@ Use pnpm, mirror the compatible Next.js 16 / React 19 core versions from `origin
   }
 }
 ```
-Set `packageManager` to the pnpm version used for the migration and generate/commit `pnpm-lock.yaml` with that version. Use `pnpm install` for the initial dependency install; use the frozen-lockfile install for repeatable verification.
+Record the exact pnpm version used for the migration in `packageManager`, then generate/commit `pnpm-lock.yaml` with that version. Use `pnpm install` for the initial dependency install; use the frozen-lockfile install for repeatable verification.
 
 #### [NEW] `next.config.mjs`
 ```js
@@ -116,8 +115,7 @@ Use Next.js 16 and Tailwind 3.4-compatible ES-module configuration, the `@/*` pa
 ### 2. Design System & Typography
 
 #### [NEW] `tailwind.config.mjs`
-This is the Tailwind CSS **3.4** configuration; do not migrate to Tailwind v4. Map semantic utility colors and font names to CSS custom properties:
-Semantic color tokens mapped to CSS variables so switching palettes later is a single edit in `styles/globals.css`:
+This is the Tailwind CSS **3.4** configuration; do not migrate to Tailwind v4. Map semantic utility colors and font names to CSS custom properties so switching palettes later is a single edit in `styles/globals.css`:
 ```js
 const tailwindConfig = {
   content: [
@@ -137,8 +135,8 @@ const tailwindConfig = {
         danger: "var(--color-danger)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-fallback-display)"],
+        body: ["var(--font-body)", "var(--font-fallback-body)"],
       },
     },
   },
@@ -160,11 +158,11 @@ export default tailwindConfig;
     --color-accent-ink: #f6f4ef;
     --color-line: #dedad0;
     --color-danger: #b42318;
-    --font-display: "Fraunces", serif;
-    --font-body: "Inter", sans-serif;
+    --font-fallback-display: Georgia, serif;
+    --font-fallback-body: Arial, sans-serif;
   }
   ```
-- Load Fraunces and Inter through `next/font/google` in `_app.js`; expose their generated variables and do not use CSS `@import`.
+- Load Fraunces and Inter through `next/font/google` in `_app.js`; apply their generated `--font-display` and `--font-body` variables to the app wrapper so Tailwind's font utilities consume them. Do not declare the font-family names manually or use CSS `@import`.
 - The selected palette has been contrast-checked: ink on paper 16.77:1, muted on paper 6.27:1, accent-ink on pine 7.01:1, and pine focus ring on surface 6.41:1. Preserve these pairings and verify actual rendered states.
 - Global accessible `:focus-visible` ring (replacing `outline: none`).
 - `@media (prefers-reduced-motion: reduce)` reset for smooth scrolling and animations.
@@ -196,7 +194,7 @@ Single source of truth for all site copy—eliminating duplication between compo
 
 #### [NEW] `components/Hero.js`
 - Split layout: strong left-aligned headline & concise intro; thoughtfully cropped, static portrait (`images/profile.jpg`) on the right (no float animation, no harsh circular glow).
-- Clear hierarchy: subtle availability eyebrow → `<h1>` name & positioning → 1–2 sentence value proposition → primary CTA (`View Selected Work`) + secondary CTA (`Download CV`).
+- Clear hierarchy: availability as a short sentence (not an eyebrow) → `<h1>` name & positioning → concise value proposition → primary CTA (`View Selected Work`) + secondary CTA (`Download CV`).
 - Subtle social icon row with `aria-label`s.
 
 #### [NEW] `components/Projects.js`
@@ -274,7 +272,7 @@ Single source of truth for all site copy—eliminating duplication between compo
    - Verify text, button, error, and focus colors against their rendered surfaces; preserve at least WCAG AA contrast for normal text.
 
 4. **Populate verified content and assets**
-   - Build the typed-by-convention data module (plain JavaScript) for profile, projects, services, experience, education, credentials, and skills.
+   - Build the data module (plain JavaScript) for profile, projects, services, experience, education, credentials, and skills.
    - Add Green Habits and its live URL now. Treat its screenshot as a known pending user asset, not a blocker for the project entry or production build.
    - Copy the Kuza seed image from `origin/update`; ensure all other project content is factual and all project links have meaningful destinations.
 
@@ -297,7 +295,7 @@ Single source of truth for all site copy—eliminating duplication between compo
 1. Initial setup: `pnpm install` — create `pnpm-lock.yaml` and install the pinned Next.js 16 / React 19 / Tailwind 3.4 dependencies.
 2. Clean-install production verification: `pnpm install --frozen-lockfile && pnpm build` — verify a clean Next.js 16 production build with zero errors.
 3. `pnpm lint` — verify ESLint / `eslint-config-next` passes cleanly.
-3. Run Hallmark's static check against the rendered HTML output (or built page) if available.
+4. Run Hallmark's static check against the rendered HTML output (or built page) if available.
 
 ### Manual Verification
 1. Start `pnpm start` after building (or `pnpm dev` during development) and inspect in desktop (`1440×900`) and mobile (`390×844`) viewports:
