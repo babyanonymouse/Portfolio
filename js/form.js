@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector("form");
   const fields = ["name", "email", "subject", "message"].map((id) =>
-    document.getElementById(id)
+    document.getElementById(id),
   );
 
   form.addEventListener("submit", function (event) {
