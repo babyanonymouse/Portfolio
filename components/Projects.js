@@ -11,8 +11,8 @@ export default function Projects() {
             Projects
           </h2>
           <p className="max-w-md text-muted">
-            A selection of projects, including a published site and work from
-            my development experience.
+            A selection of projects, including a published site and work from my
+            development experience.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
@@ -45,6 +45,7 @@ export default function Projects() {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
+                  data-cursor="View"
                   className="motion-link text-sm font-medium text-accent"
                 >
                   Visit project

@@ -1,7 +1,7 @@
 /* Hallmark · theme: Warm Editorial Light + Pine (by request) · material: portrait + words · job: web development and IT support enquiries · signature: portrait */
 /* Hallmark · pre-emit critique: P3 H4 E3 S3 R4 V4 · weakest: S, project proof is sparse; show real links and omit unsupported claims */
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -103,6 +103,20 @@ body {
 .motion-link:hover,
 .motion-link:focus-visible {
   background-size: 100% 1px;
+}
+
+/* hide cursor */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"] {
+  cursor: none;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text;
 }
 
 @media (prefers-reduced-motion: reduce) {
