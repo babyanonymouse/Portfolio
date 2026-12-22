@@ -29,7 +29,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className="relative mx-auto aspect-[1/1] w-full max-w-md overflow-hidden rounded-[2rem] bg-surface">
+      <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-4xl bg-surface">
         <Image
           src="/images/profile.jpg"
           alt="Portrait of Samuel Lwanga"

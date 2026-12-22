@@ -19,7 +19,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur-sm">
       <nav
         aria-label="Main navigation"
         className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
@@ -33,7 +33,7 @@ export default function Header() {
         </a>
         <button
           type="button"
-          className="rounded border border-line px-3 py-2 text-sm md:hidden"
+          className="rounded-sm border border-line px-3 py-2 text-sm md:hidden"
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}

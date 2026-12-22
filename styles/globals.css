@@ -1,9 +1,39 @@
 /* Hallmark · theme: Warm Editorial Light + Pine (by request) · material: portrait + words · job: web development and IT support enquiries · signature: portrait */
 /* Hallmark · pre-emit critique: P3 H4 E3 S3 R4 V4 · weakest: S, project proof is sparse; show real links and omit unsupported claims */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-line: var(--color-line);
+  --color-danger: var(--color-danger);
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-body: var(--font-body), Arial, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   --color-bg: #f6f4ef;

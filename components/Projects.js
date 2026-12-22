@@ -21,7 +21,7 @@ export default function Projects() {
               className="min-w-0 border-t border-line pt-5"
             >
               {project.image && (
-                <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-surface">
+                <div className="relative mb-5 aspect-16/10 overflow-hidden rounded-xl bg-surface">
                   <Image
                     src={project.image}
                     alt={project.imageAlt}
@@ -31,7 +31,7 @@ export default function Projects() {
                   />
                 </div>
               )}
-              <h3 className="mb-2 break-words font-display text-2xl font-medium">
+              <h3 className="mb-2 wrap-break-word font-display text-2xl font-medium">
                 {project.name}
               </h3>
               {project.summary && (
