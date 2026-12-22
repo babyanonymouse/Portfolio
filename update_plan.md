@@ -16,7 +16,7 @@ Replace the placeholder project cards, repeated copy, forced viewport-height sec
 - **Framework:** Next.js 16 with the Pages Router and React 19.
 - **Styling:** Tailwind CSS **3.4.x**, not v4. Use the `tailwind.config.mjs` and `postcss.config.mjs` configuration format.
 - **Package manager:** **pnpm exclusively** for install, development, lint, build, start, and documentation commands. Commit `pnpm-lock.yaml`; do not add `package-lock.json` or use npm/yarn commands.
-- **Branch:** Continue on the current `feat/Refine` branch. Do not switch branches or merge to `main` as part of this implementation.
+- **Branch:** Continue on the current feature branch. Do not switch branches or merge to `main` as part of this implementation.
 - **Visual direction:** Option A — Warm Editorial Light + Pine, specified in the design-token section below.
 - **Typography:** Fraunces for display headings and Inter for body text, loaded with `next/font/google` and exposed as CSS variables.
 - **Green Habits:** Include the published URL now; add the user's screenshot when they provide it. Until then, render the project as text and links without a fabricated or unrelated image.
