@@ -18,18 +18,14 @@
   --font-fallback-body: Arial, sans-serif;
 }
 
-html,
-body {
-  min-height: 100%;
-  overflow-x: clip;
-  scroll-behavior: smooth;
-}
-
 html {
+  scroll-behavior: smooth;
   scrollbar-color: var(--color-muted) var(--color-bg);
+  scrollbar-width: thin;
 }
-
 body {
+  min-height: 100vh;
+  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-ink);
 }
