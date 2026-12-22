@@ -6,7 +6,7 @@ export const profile = {
   socialLinks: [
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/lwangasamuel",
+      href: "https://ke.linkedin.com/in/oudasamuel",
     },
     {
       label: "GitHub",
