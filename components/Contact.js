@@ -2,6 +2,7 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
+import MagneticButton from "@/components/MagneticButton";
 import { tapTransition } from "@/components/motion";
 
 const emailConfig = {
@@ -110,15 +111,20 @@ export default function Contact() {
               className="resize-y rounded-lg border border-line bg-bg px-4 py-3 text-base"
             />
           </label>
-          <motion.button
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={tapTransition}
-            className="min-h-12 w-fit rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
-            type="submit"
-            disabled={sending || !isEmailConfigured}
-          >
-            {sending ? "Sending…" : "Send message"}
-          </motion.button>
+          <MagneticButton>
+            <motion.button
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={tapTransition}
+              className="min-h-12 w-fit rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink disabled:cursor-not-allowed disabled:opacity-60"
+              type="submit"
+              disabled={sending || !isEmailConfigured}
+              data-magnetic={
+                sending || !isEmailConfigured ? undefined : ""
+              }
+            >
+              {sending ? "Sending…" : "Send message"}
+            </motion.button>
+          </MagneticButton>
           {!isEmailConfigured && (
             <p className="text-sm text-muted">
               Email delivery is unavailable until EmailJS is configured.

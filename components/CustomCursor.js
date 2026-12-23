@@ -42,6 +42,12 @@ export default function CustomCursor() {
         return;
       }
 
+      if (target.closest("[data-magnetic]")) {
+        setVariant("magnetic");
+        setLabel("");
+        return;
+      }
+
       const cursorZone = target.closest("[data-cursor]");
       if (cursorZone) {
         setVariant("view");
@@ -97,8 +103,22 @@ export default function CustomCursor() {
         className="fixed left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent"
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: variant === "view" ? 68 : variant === "interactive" ? 42 : 28,
-          height: variant === "view" ? 68 : variant === "interactive" ? 42 : 28,
+          width:
+            variant === "view"
+              ? 68
+              : variant === "interactive"
+                ? 42
+                : variant === "magnetic"
+                  ? 0
+                  : 28,
+          height:
+            variant === "view"
+              ? 68
+              : variant === "interactive"
+                ? 42
+                : variant === "magnetic"
+                  ? 0
+                  : 28,
           backgroundColor:
             variant === "view"
               ? "var(--color-accent)"
@@ -106,12 +126,12 @@ export default function CustomCursor() {
                 ? "color-mix(in srgb, var(--color-accent) 12%, transparent)"
                 : "transparent",
           borderOpacity: variant === "view" ? 0 : 1,
-          opacity: isHidden ? 0 : 1,
+          opacity: isHidden || variant === "magnetic" ? 0 : 1,
         }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       >
         {variant === "view" && label ? (
-          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-accentInk">
+          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent-ink">
             {label}
           </span>
         ) : null}

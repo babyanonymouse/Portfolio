@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 const navigation = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
