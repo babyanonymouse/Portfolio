@@ -1,6 +1,7 @@
 import { Fraunces, Inter } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "@/components/Header";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import CustomCursor from "@/components/CustomCursor";
@@ -35,6 +36,7 @@ export default function App({ Component, pageProps }) {
         </div>
       </SmoothScrollProvider>
       <Analytics />
+      <SpeedInsights />
     </MotionConfig>
   );
 }
