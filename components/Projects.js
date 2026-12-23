@@ -21,6 +21,13 @@ export default function Projects() {
               as="article"
               key={project.name}
               className="group min-w-0 border-t border-line pt-5 transition-colors duration-300 ease-editorial hover:border-accent/40"
+              data-cursor={
+                project.privateRepository
+                  ? "Private"
+                  : project.href
+                    ? "View"
+                    : undefined
+              }
               delay={0.06 * (index % 2)}
             >
               {project.image && (
@@ -45,7 +52,6 @@ export default function Projects() {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  data-cursor="View"
                   className="motion-link text-sm font-medium text-accent"
                 >
                   Visit project
