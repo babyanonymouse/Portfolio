@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
+import MagneticButton from "@/components/MagneticButton";
 import {
   heroContainerVariants,
   heroItemVariants,
@@ -34,22 +35,28 @@ export default function Hero() {
           {profile.introduction}
         </motion.p>
         <motion.div variants={heroItemVariants} className="flex flex-wrap gap-3">
-          <motion.a
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={tapTransition}
-            className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink"
-            href="#work"
-          >
-            Explore selected work
-          </motion.a>
-          <motion.a
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            transition={tapTransition}
-            className="inline-flex min-h-12 items-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
-            href={profile.resume}
-          >
-            Download resume
-          </motion.a>
+          <MagneticButton>
+            <motion.a
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={tapTransition}
+              className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink"
+              href="#work"
+              data-magnetic
+            >
+              Explore selected work
+            </motion.a>
+          </MagneticButton>
+          <MagneticButton>
+            <motion.a
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={tapTransition}
+              className="inline-flex min-h-12 items-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink"
+              href={profile.resume}
+              data-magnetic
+            >
+              Download resume
+            </motion.a>
+          </MagneticButton>
         </motion.div>
       </motion.div>
       <Reveal
