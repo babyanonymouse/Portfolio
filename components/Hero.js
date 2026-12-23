@@ -34,7 +34,10 @@ export default function Hero() {
         >
           {profile.introduction}
         </motion.p>
-        <motion.div variants={heroItemVariants} className="flex flex-wrap gap-3">
+        <motion.div
+          variants={heroItemVariants}
+          className="flex flex-wrap gap-3"
+        >
           <MagneticButton>
             <motion.a
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
