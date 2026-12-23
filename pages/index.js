@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -75,6 +76,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <Services />
+        <Experience />
         <Contact />
       </main>
       <Footer />

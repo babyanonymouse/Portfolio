@@ -51,6 +51,7 @@ export const projects = [
       "A peer-to-peer parking system website connecting drivers with available private parking spaces.",
     privateRepository: true,
     image: "/images/parkpave.jpg",
+    imageAlt: "ParkPave parking system website",
   },
 ];
 
@@ -65,4 +66,34 @@ export const services = [
     description:
       "Practical help with everyday computer, software, and network issues.",
   },
+];
+
+export const experience = [
+  {
+    organization: "Kuza Beyond",
+    period: "September 2025 – Present",
+  },
+  {
+    organization: "Nairobi City County Hall",
+    period: "June – July 2024",
+  },
+];
+
+export const education = [
+  {
+    qualification: "Diploma in Computer Science",
+    institution: "Zetech University",
+    period: "2022–2025",
+  },
+];
+
+export const certifications = [
+  "Linux Essentials",
+  "Introduction to Cybersecurity",
+  "Introduction to Networks",
+  "Network Security",
+];
+
+export const awards = [
+  "1st Position, STEM CS Competition — Kids Can Code Kenya",
 ];
