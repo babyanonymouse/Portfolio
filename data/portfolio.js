@@ -1,7 +1,8 @@
 export const profile = {
   name: "Samuel Lwanga",
   role: "Web Developer & IT Support Specialist",
-  introduction: "I build dependable websites and provide practical IT support.",
+  introduction:
+    "Full-stack engineer and IT specialist in Nairobi—shipping fast Next.js sites, migrations, and practical tech support.",
   resume: "/resume.pdf",
   socialLinks: [
     {

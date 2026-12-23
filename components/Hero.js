@@ -26,7 +26,7 @@ export default function Hero() {
           variants={heroItemVariants}
           className="mb-6 max-w-2xl font-display text-5xl font-medium leading-tight tracking-tight md:text-7xl"
         >
-          Web development and IT support.
+          I build web apps and keep systems running.
         </motion.h1>
         <motion.p
           variants={heroItemVariants}
@@ -34,10 +34,7 @@ export default function Hero() {
         >
           {profile.introduction}
         </motion.p>
-        <motion.div
-          variants={heroItemVariants}
-          className="flex flex-wrap gap-3"
-        >
+        <motion.div variants={heroItemVariants} className="flex flex-wrap gap-3">
           <MagneticButton>
             <motion.a
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
